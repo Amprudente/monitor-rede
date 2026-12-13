@@ -4,6 +4,8 @@
 ARQUIVO="${1:-hosts.txt}"
 SAIDA="status.json"
 primeiro="sim"
+ativos=0     # NOVO
+inativos=0   # NOVO
 
 if [ ! -f "$ARQUIVO" ]; then
   echo "Erro: arquivo não encontrado: $ARQUIVO"
@@ -16,8 +18,10 @@ echo "[" > "$SAIDA"
 while read -r host || [ -n "$host" ]; do
   if ping -c 1 -t 2 "$host" > /dev/null 2>&1; then
     status="ativo"
+    ativos=$((ativos + 1))
   else
     status="inativo"
+    inativos=$((inativos + 1))
   fi
 
   echo "$host está $status"
@@ -34,3 +38,5 @@ done < "$ARQUIVO"
 echo "" >> "$SAIDA"
 echo "]" >> "$SAIDA"
 
+echo ""
+echo "Resumo: $ativos ativo(s), $inativos inativo(s)"
