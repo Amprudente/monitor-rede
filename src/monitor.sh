@@ -39,4 +39,4 @@ echo "" >> "$SAIDA"
 echo "]" >> "$SAIDA"
 
 echo ""
-echo "Resumo: $ativos ativo(s), $inativos inativo(s)"
+echo "Resumo: $ativos ativo(s), $inativos inativo(s), total $((ativos + inativos))"
