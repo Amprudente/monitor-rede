@@ -1,3 +1,4 @@
 hosts.txt
 status.json
 hosts-*.txt
+__pycache__/
