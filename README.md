@@ -8,8 +8,9 @@ Em desenvolvimento (v0.1).
 
 ## Tecnologias
 
-- Bash (versão atual)
-- Próximas versões: Python, Flask, Vue 3 com TypeScript e Docker
+- Bash (versão original: `src/monitor.sh`)
+- Python 3.9+ (`src/monitor.py`), só com a biblioteca padrão
+- Git e GitHub
 
 ## Como usar
 
@@ -38,7 +39,17 @@ Em desenvolvimento (v0.1).
    ```bash
    ./src/monitor.sh                  # usa o hosts.txt
    ./src/monitor.sh outra-lista.txt  # usa outra lista
+
+   ### Versão em Python
    ```
+
+Requer Python 3.9 ou mais recente. Não é preciso instalar dependências.
+
+```bash
+python3 src/monitor.py hosts.exemplo.txt
+```
+
+O resultado aparece na tela e é gravado em `status.json`, como na versão em Bash.
 
 ### Resultado
 
@@ -67,3 +78,7 @@ E o arquivo `status.json`, que outros programas podem ler:
 
 - Testar também se uma porta responde (por exemplo, a 443, do HTTPS), o que é mais confiável que o ping.
 - Funcionar também no Linux.
+- [x] Versão em Python, organizada em funções
+- [ ] API em Flask com SQLite, para guardar o histórico das verificações
+- [ ] Página em Vue 3 + TypeScript para visualizar o status
+- [ ] Teste de portas (por exemplo, a 443)
