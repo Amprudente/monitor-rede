@@ -2,3 +2,4 @@ hosts.txt
 status.json
 hosts-*.txt
 __pycache__/
+conhecidos.txt

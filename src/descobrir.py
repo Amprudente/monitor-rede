@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-"""descobrir.py - lista os aparelhos da tabela ARP da rede local."""
+"""descobrir.py - avisa sobre aparelhos da rede local que não estão na lista de conhecidos."""
 
+import os
 import subprocess
+import sys
 
 
 def normalizar_mac(mac):
@@ -33,9 +35,44 @@ def ler_tabela_arp():
     return aparelhos
 
 
+def ler_conhecidos(arquivo):
+    """Devolve um dicionário {mac: nome} com os aparelhos conhecidos."""
+    conhecidos = {}
+    with open(arquivo) as f:
+        for linha in f:
+            linha = linha.strip()
+            if not linha or linha.startswith("#"):
+                continue
+
+            partes = linha.split(maxsplit=1)
+            mac = normalizar_mac(partes[0])
+            nome = partes[1] if len(partes) > 1 else "(sem nome)"
+            conhecidos[mac] = nome
+    return conhecidos
+
+
 def main():
+    arquivo = sys.argv[1] if len(sys.argv) > 1 else "conhecidos.txt"
+
+    if not os.path.isfile(arquivo):
+        print(f"Erro: arquivo não encontrado: {arquivo}")
+        print("Uso: python3 src/descobrir.py [arquivo-de-conhecidos]")
+        sys.exit(2)
+
+    conhecidos = ler_conhecidos(arquivo)
+    desconhecidos = 0
+
     for aparelho in ler_tabela_arp():
-        print(aparelho["ip"], aparelho["mac"])
+        mac = aparelho["mac"]
+        if mac in conhecidos:
+            print(f"[OK]      {aparelho['ip']} {mac} {conhecidos[mac]}")
+        else:
+            print(f"[ALERTA]  {aparelho['ip']} {mac} DESCONHECIDO")
+            desconhecidos += 1
+
+    print()
+    print(f"Resumo: {desconhecidos} aparelho(s) desconhecido(s)")
+    sys.exit(1 if desconhecidos > 0 else 0)
 
 
 if __name__ == "__main__":

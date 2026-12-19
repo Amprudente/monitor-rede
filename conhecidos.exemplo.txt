@@ -1,0 +1,4 @@
+# Um aparelho por linha: MAC e um nome para identificar
+# Linhas que começam com # são comentários
+00:00:5e:00:53:01 roteador
+00:00:5e:00:53:02 notebook
