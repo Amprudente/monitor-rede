@@ -69,6 +69,32 @@ E o arquivo `status.json`, que outros programas podem ler:
 ]
 ```
 
+### Detectar aparelhos desconhecidos
+
+> ⚠️ Use apenas na sua própria rede ou com autorização por escrito de quem a administra.
+
+O `descobrir.py` lê a tabela ARP do computador e avisa sobre qualquer aparelho que não esteja na sua lista de conhecidos.
+
+1. Crie a lista a partir do exemplo (o `conhecidos.txt` fica fora do Git, pelo `.gitignore`):
+
+```bash
+cp conhecidos.exemplo.txt conhecidos.txt
+```
+
+2. Troque os MACs de exemplo pelos dos seus aparelhos, no formato `MAC nome`, um por linha.
+
+3. Rode:
+
+```bash
+python3 src/descobrir.py
+```
+
+| Código de saída | Significado                                |
+| --------------- | ------------------------------------------ |
+| 0               | Todos os aparelhos são conhecidos          |
+| 1               | Há pelo menos um aparelho desconhecido     |
+| 2               | O arquivo de conhecidos não foi encontrado |
+
 ## Limitações
 
 - **"Inativo" nem sempre significa desligado:** muitos servidores e firewalls bloqueiam o ping por segurança. Um equipamento pode estar funcionando e mesmo assim aparecer como inativo.
@@ -82,3 +108,8 @@ E o arquivo `status.json`, que outros programas podem ler:
 - [ ] API em Flask com SQLite, para guardar o histórico das verificações
 - [ ] Página em Vue 3 + TypeScript para visualizar o status
 - [ ] Teste de portas (por exemplo, a 443)
+- [x] Detecção de aparelhos desconhecidos na rede local (`descobrir.py`)
+
+- O `descobrir.py` só vê os aparelhos que conversaram recentemente com o computador (a tabela ARP é um cache) e só na mesma rede local.
+- Celulares com endereço Wi-Fi privado podem aparecer com outro MAC em outra rede.
+- O `descobrir.py` detecta, mas não bloqueia: bloquear é papel do roteador ou do firewall.
