@@ -113,3 +113,7 @@ python3 src/descobrir.py
 - O `descobrir.py` só vê os aparelhos que conversaram recentemente com o computador (a tabela ARP é um cache) e só na mesma rede local.
 - Celulares com endereço Wi-Fi privado podem aparecer com outro MAC em outra rede.
 - O `descobrir.py` detecta, mas não bloqueia: bloquear é papel do roteador ou do firewall.
+
+## Decisões de arquitetura
+
+As decisões importantes do projeto estão registradas em [`docs/adr/`](docs/adr/), uma por arquivo.
